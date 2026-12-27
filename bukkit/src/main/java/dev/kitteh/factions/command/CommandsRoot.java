@@ -147,6 +147,7 @@ public class CommandsRoot {
         CommandManager<Sender> manager = CommandsRoot.commandManager.get();
 
         manager.captionRegistry().registerProvider(new Captioner());
+        Captioner.registerFailureHandler(manager);
 
         var main = Confs.tl().commands().generic().getCommandRoot();
         var helpTl = Confs.tl().commands().help();
